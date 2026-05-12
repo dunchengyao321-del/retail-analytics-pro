@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>零售数据分析大师 | Retail Analytics Pro</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">📊</span>
+        <div>
+          <h1>零售数据分析大师</h1>
+          <p class="logo-sub">Retail Analytics Pro</p>
+        </div>
+      </div>
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-scenario="sales"><span class="tab-icon">💰</span><span class="tab-text">销售业绩</span></button>
+        <button class="nav-tab" data-scenario="category"><span class="tab-icon">📦</span><span class="tab-text">品类管理</span></button>
+        <button class="nav-tab" data-scenario="inventory"><span class="tab-icon">🏭</span><span class="tab-text">库存周转</span></button>
+        <button class="nav-tab" data-scenario="promotion"><span class="tab-icon">🏷️</span><span class="tab-text">促销效果</span></button>
+        <button class="nav-tab" data-scenario="consumer"><span class="tab-icon">👥</span><span class="tab-text">消费者行为</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="scenario-hero" id="scenarioHero">
+      <div class="hero-content">
+        <h2 id="heroTitle">销售业绩分析</h2>
+        <p id="heroDesc">全面掌握销售趋势、品类贡献、门店表现，从渠道、商品、客群三大维度拆解业绩增长动力。</p>
+        <div class="hero-tags" id="heroTags">
+          <span class="tag">营收趋势</span><span class="tag">同比环比</span><span class="tag">品类贡献</span><span class="tag">坪效分析</span><span class="tag">连带率</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="logic-section">
+      <button class="btn btn-outline btn-sm" id="showLogicBtn">📖 查看分析逻辑说明</button>
+    </section>
+
+    <section class="params-section" id="paramsSection">
+      <div class="params-card">
+        <div class="params-header">
+          <h3>⚙️ 分析参数设置</h3>
+          <button class="btn-toggle" id="toggleParams">▼</button>
+        </div>
+        <div class="params-body" id="paramsBody">
+          <div class="params-grid" id="paramsGrid"></div>
+          <div class="params-actions">
+            <button class="btn btn-primary btn-sm" id="resetParams">恢复默认</button>
+            <span class="params-hint">调整参数后，点击"恢复默认"可重置</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="action-section">
+      <div class="action-card">
+        <div class="action-header">
+          <h3>📂 导入数据</h3>
+          <p>上传Excel或CSV文件，系统将自动分析并生成可视化报告</p>
+        </div>
+        <div class="action-body">
+          <div class="privacy-notice">
+            <span class="privacy-icon">🔒</span>
+            <div class="privacy-content">
+              <strong>数据隐私保护</strong>
+              <p>您的数据仅用于本次分析，不会上传至服务器存储。分析完成后数据立即删除，请放心使用。</p>
+            </div>
+          </div>
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📤</div>
+            <p class="upload-text">拖拽文件到此处，或 <span class="upload-link">点击选择文件</span></p>
+            <p class="upload-hint">支持 .xlsx / .xls / .csv 格式，最大10MB | 金额单位：元</p>
+            <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+          </div>
+          <div class="template-download">
+            <button class="btn btn-outline" id="downloadTemplate">📥 下载导入模板</button>
+            <span class="template-hint">首次使用建议先下载模板查看数据格式</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="loading-section" id="loadingSection" style="display:none;">
+      <div class="loading-spinner"></div>
+      <p>正在分析数据，请稍候...</p>
+    </section>
+
+    <section class="results-section" id="resultsSection" style="display:none;">
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="insights-card" id="insightsCard">
+        <h3>💡 智能洞察</h3>
+        <ul class="insights-list" id="insightsList"></ul>
+      </div>
+      <div class="recommendations-card" id="recommendationsCard">
+        <h3>🎯 未来操作建议</h3>
+        <ul class="recommendations-list" id="recommendationsList"></ul>
+      </div>
+      <div class="charts-grid" id="chartsGrid"></div>
+      <div class="table-card" id="tableCard" style="display:none;">
+        <h3 id="tableTitle">📋 详细数据</h3>
+        <div class="table-wrapper">
+          <table class="data-table" id="dataTable">
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>零售数据分析大师 © 2026 | 专业零售数据分析平台 | 数据仅本地处理，不存储</p>
+  </footer>
+
+  <!-- 意见反馈浮窗 -->
+  <div class="feedback-widget" id="feedbackWidget">
+    <button class="feedback-toggle" id="feedbackToggle">
+      <span class="feedback-icon">💬</span>
+      <span class="feedback-text">意见反馈</span>
+    </button>
+    <div class="feedback-panel" id="feedbackPanel" style="display:none;">
+      <div class="feedback-header">
+        <h4>意见反馈</h4>
+        <button class="feedback-close" id="feedbackClose">×</button>
+      </div>
+      <div class="feedback-body">
+        <div class="form-group">
+          <label>反馈类型</label>
+          <select id="feedbackType">
+            <option value="suggestion">功能建议</option>
+            <option value="bug">问题反馈</option>
+            <option value="data">数据疑问</option>
+            <option value="other">其他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>反馈内容 <span class="required">*</span></label>
+          <textarea id="feedbackContent" rows="4" placeholder="请详细描述您的建议或遇到的问题..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>联系方式（选填）</label>
+          <input type="text" id="feedbackContact" placeholder="邮箱或手机号">
+        </div>
+        <button class="btn btn-primary btn-block" id="submitFeedback">提交反馈</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分析逻辑说明弹窗 -->
+  <div class="modal-overlay" id="logicModal" style="display:none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="logicModalTitle">分析逻辑说明</h3>
+        <button class="modal-close" id="logicModalClose">×</button>
+      </div>
+      <div class="modal-body" id="logicModalBody"></div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
